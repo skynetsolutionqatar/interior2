@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* Design tokens: InterioNest Design System (tokens.json). */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --color-page: #f7f5f1;
+  --color-raised: #ffffff;
+  --color-sand: #e9e2d6;
+  --color-olive: #3e4a2e;
+  --color-on-olive: #f7f5f1;
+  --color-ink: #1f1e1a;
+  --color-muted: #5f5a50;
+  --color-line: #d8d1c4;
+  --color-sage: #9aa77f;
+  --color-olive-line: #7d8a68;
+  --color-olive-soft: #c9d3b4;
+  --color-olive-text: #dfe4d4;
+
+  /* Critically damped spring, 0.35s response, no overshoot. Use with 450ms. */
+  --ease-spring: linear(0, 0.115, 0.322, 0.518, 0.673, 0.785, 0.862, 0.914, 0.947, 0.968, 0.982, 0.99, 0.995, 0.998, 1);
+
+  --radius-card: 28px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+
+  --text-hero: 72px;
+  --text-hero--line-height: 1.05;
+  --text-display: 64px;
+  --text-display--line-height: 68px;
+  --text-heading: 40px;
+  --text-heading--line-height: 46px;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-stat: 36px;
+  --text-stat--line-height: 40px;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { @apply bg-page font-sans text-ink antialiased; }
+  a, button { transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out; }
+  :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-image :focus-visible { outline-color: var(--color-page); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-5 md:px-10; }
+  .eyebrow { @apply text-label font-medium uppercase tracking-[2px] text-olive; }
+  .h2 { @apply text-4xl font-normal tracking-[-1px] leading-[1.1] md:text-5xl; }
+  .lead { @apply text-[17px] leading-relaxed text-muted; }
+  .btn-pill { @apply inline-flex items-center gap-5 rounded-pill bg-olive py-2 pl-7 pr-2 text-base font-medium text-on-olive hover:bg-ink; }
+  .btn-pill .btn-dot { @apply flex overflow-hidden size-12 items-center justify-center rounded-pill bg-page text-xl text-olive; }
+  .btn-outline { @apply inline-flex h-12 items-center gap-2.5 rounded-pill border border-ink px-6 text-[15px] font-medium hover:bg-ink hover:text-page; }
+  .select { @apply cursor-pointer appearance-none bg-no-repeat pr-12; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231f1e1a' stroke-width='1.2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); background-position: right 20px center; background-size: 16px; }
+  .icon-circle { @apply flex shrink-0 items-center justify-center rounded-pill; }
+  .photo { @apply absolute inset-0 size-full object-cover; }
+  .photo-slot { @apply absolute inset-0 flex items-center justify-center text-3xl text-white/50; }
+  .stat-card { @apply flex flex-col rounded-tile bg-raised p-6; }
+}
+
+/* Buttons. Every button carries .btn; hover moves the icon, press gives instant feedback. */
+@layer components {
+  .btn { transition: color .2s ease-out, background-color .2s ease-out, border-color .2s ease-out, opacity .1s ease-out, transform .45s var(--ease-spring); }
+  .btn i { transition: transform .45s var(--ease-spring); }
+  .btn-pill .btn-dot { transition: transform .45s var(--ease-spring); }
+  /* A second arrow waits left of the dot and rolls in as the first leaves. */
+  .btn-pill .btn-dot i { position: relative; }
+  .btn-pill .btn-dot i::after { content: "\e06c"; position: absolute; top: 0; right: 48px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active { transform: scale(.97); transition-duration: .2s, .2s, .2s, .1s, .1s; }
+    .btn:focus-visible .btn-dot i { transform: translateX(48px); }
+    @media (hover: hover) {
+      .btn-pill:hover .btn-dot { transform: scale(1.06); }
+      .btn-pill:hover .btn-dot i { transform: translateX(48px); }
+      .btn:not(.btn-pill):hover .ph-arrow-right { transform: translateX(4px); }
+      .btn:hover .ph-plus { transform: rotate(90deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn i, .btn-pill .btn-dot { transition-property: color, background-color, border-color, opacity; }
+    .btn:active { opacity: .8; }
+  }
+}
+
+/* Motion: hidden start states exist only when JS runs and motion is allowed. */
+html.js-motion [data-reveal],
+html.js-motion [data-reveal-group] > * { opacity: 0; transform: translateY(28px); }
+html.js-motion [data-ring] path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-parallax] { transform: scale(1.12); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-parallax] { transform: none; }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · SkyInterior Design Studio</title>
+  <meta name="description" content="Homes, workplaces and turnkey interiors designed by SkyInterior.">
+  <meta name="theme-color" content="#f7f5f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/vendor/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/phosphor/style.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    // Hidden start states apply only with JS and no reduced-motion preference.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js-motion'); }, 4000);
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-olive focus:px-5 focus:py-3 focus:text-on-olive">Skip to content</a>
+
+  <!-- Header -->
+  <header class="relative z-40 border-b border-line bg-page">
+    <div class="wrap flex items-center justify-between gap-6 py-5 md:py-6">
+      <a href="index.html" class="flex items-center gap-3" aria-label="SkyInterior Design Studio, home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 31V15L18 5l13 10v16"/><path d="M13 31V19h10v12"/></svg>
+        <span class="flex flex-col leading-tight"><span class="text-xl font-medium tracking-[-0.3px]">SkyInterior</span><span class="text-[10px] tracking-[3px] text-muted">DESIGN STUDIO</span></span>
+      </a>
+
+      <nav id="site-nav" aria-label="Main" data-open="false"
+        class="absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-line bg-page px-5 py-4 text-[15px] data-[open=true]:flex md:px-10 lg:static lg:flex lg:flex-row lg:gap-9 lg:border-0 lg:bg-transparent lg:p-0">
+        <a href="services.html" class="py-2 hover:text-olive aria-[current=page]:font-medium aria-[current=page]:text-olive lg:py-0">Services</a>
+        <a href="projects.html" aria-current="page" class="py-2 hover:text-olive aria-[current=page]:font-medium aria-[current=page]:text-olive lg:py-0">Projects</a>
+        <a href="about.html" class="py-2 hover:text-olive aria-[current=page]:font-medium aria-[current=page]:text-olive lg:py-0">About Us</a>
+        <a href="process.html" class="py-2 hover:text-olive aria-[current=page]:font-medium aria-[current=page]:text-olive lg:py-0">Process</a>
+        <a href="contact.html" class="py-2 hover:text-olive aria-[current=page]:font-medium aria-[current=page]:text-olive lg:py-0">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="contact.html" aria-label="Contact the studio" class="btn icon-circle size-11 border border-line text-xl hover:border-ink hover:bg-ink hover:text-page md:size-[46px]"><i class="ph-light ph-user" aria-hidden="true"></i></a>
+        <a href="contact.html" class="btn hidden h-[46px] items-center rounded-pill border border-line px-6 text-[15px] font-medium hover:border-ink hover:bg-ink hover:text-page sm:flex">Get Quote</a>
+        <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"
+          class="btn icon-circle size-11 border border-line text-xl hover:border-ink hover:bg-ink hover:text-page lg:hidden"><i class="ph-light ph-list" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="page-title" class="wrap pt-10 md:pt-14">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-16" data-reveal>
+        <div class="lg:flex-[1_1_620px]">
+          <p class="eyebrow mb-5">Projects</p>
+          <h1 id="page-title" class="text-[40px] font-normal leading-[1.05] tracking-[-1.5px] md:text-6xl">Rooms made for the people who use them</h1>
+        </div>
+        <p class="text-lg leading-relaxed text-muted lg:flex-[0_1_420px] lg:pb-1.5">A selection of homes, workplaces and turnkey interiors. Filter by type to find something close to yours.</p>
+      </div>
+    </section>
+
+    <section aria-label="Project list" class="wrap mt-10 md:mt-12">
+      <div id="project-filter" role="group" aria-label="Filter projects by type" class="mb-8 flex flex-wrap items-center gap-2.5">
+        <button type="button" data-filter="all" aria-pressed="true" class="btn h-11 cursor-pointer rounded-pill border border-line px-5 text-[15px] font-medium hover:border-ink hover:bg-sand aria-pressed:hover:bg-ink aria-pressed:border-olive aria-pressed:bg-olive aria-pressed:text-on-olive">All</button>
+        <button type="button" data-filter="residential" aria-pressed="false" class="btn h-11 cursor-pointer rounded-pill border border-line px-5 text-[15px] font-medium hover:border-ink hover:bg-sand aria-pressed:hover:bg-ink aria-pressed:border-olive aria-pressed:bg-olive aria-pressed:text-on-olive">Residential</button>
+        <button type="button" data-filter="commercial" aria-pressed="false" class="btn h-11 cursor-pointer rounded-pill border border-line px-5 text-[15px] font-medium hover:border-ink hover:bg-sand aria-pressed:hover:bg-ink aria-pressed:border-olive aria-pressed:bg-olive aria-pressed:text-on-olive">Commercial</button>
+        <button type="button" data-filter="turnkey" aria-pressed="false" class="btn h-11 cursor-pointer rounded-pill border border-line px-5 text-[15px] font-medium hover:border-ink hover:bg-sand aria-pressed:hover:bg-ink aria-pressed:border-olive aria-pressed:bg-olive aria-pressed:text-on-olive">Turnkey</button>
+        <p id="filter-status" role="status" class="sr-only"></p>
+      </div>
+      <ul id="project-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        <li data-type="residential" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-1.jpg" alt="Villa living room with marble media wall and full-height windows" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Residential</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Villa</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="commercial" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-2.jpg" alt="Office with a sculptural white desk and timber shelving" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Commercial</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Workplace</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="turnkey" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-3.jpg" alt="Apartment living room with an olive green corner sofa" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Turnkey</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Apartment</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="residential" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-4.jpg" alt="Dining room with dark timber panelling and velvet chairs" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Residential</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Dining room</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="commercial" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-5.jpg" alt="Reception with timber slat walls and a stone desk" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Commercial</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Reception</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="turnkey" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-6.jpg" alt="Bedroom with timber headboard wall and charcoal bedding" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Turnkey</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Bedroom suite</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="commercial" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-7.jpg" alt="Café with green tables and a wall of planted shelves" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Commercial</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Café</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="residential" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-8.jpg" alt="Living room with a low grey sofa and floor-to-ceiling window" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Residential</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Family home</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+        <li data-type="turnkey" class="relative h-[380px] overflow-hidden rounded-card bg-sand">
+          <img src="assets/img/project-9.jpg" alt="Timber kitchen with a lit island and three stools" class="photo" loading="lazy">
+          <a href="project.html" class="group absolute inset-0 block rounded-card focus-visible:-outline-offset-4">
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-3xl bg-page/90 py-4 pl-6 pr-4 backdrop-blur-sm">
+              <div><span class="mb-2.5 inline-block rounded-pill bg-sand px-3 py-1.5 text-xs font-medium">Turnkey</span><h2 class="mb-1 text-[22px] font-medium">[Project name]</h2><p class="text-sm text-muted">[Location] · Kitchen</p></div>
+              <span class="icon-circle size-[46px] border border-line text-lg transition-colors duration-200 group-hover:border-olive group-hover:bg-olive group-hover:text-on-olive" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section aria-labelledby="cta-title" class="wrap mt-24 lg:mt-30">
+      <div class="flex flex-col items-start justify-between gap-8 rounded-card bg-sand p-6 sm:p-10 md:p-16 lg:flex-row lg:items-center" data-reveal>
+        <div class="max-w-[640px]"><h2 id="cta-title" class="h2 mb-4">Have a space in mind?</h2><p class="lead">Send us a few details and we’ll arrange a free consultation.</p></div>
+        <a href="contact.html" class="btn btn-pill shrink-0">Start your project<span class="btn-dot"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="wrap pb-10 pt-20 lg:pt-24">
+    <div class="flex flex-col justify-between gap-10 border-b border-line pb-12 md:flex-row">
+      <div class="max-w-xs"><div class="mb-3 text-[22px] font-medium">SkyInterior</div><p class="text-sm leading-relaxed text-muted">Interior design for homes and workplaces, from concept to completion.</p></div>
+      <div class="flex flex-wrap gap-x-16 gap-y-10 text-sm">
+        <nav aria-label="Services" class="flex flex-col gap-3"><span class="font-medium">Services</span><a href="services.html#residential" class="text-muted hover:text-ink">Residential</a><a href="services.html#commercial" class="text-muted hover:text-ink">Commercial</a><a href="services.html#turnkey" class="text-muted hover:text-ink">Turnkey</a></nav>
+        <nav aria-label="Studio" class="flex flex-col gap-3"><span class="font-medium">Studio</span><a href="about.html" class="text-muted hover:text-ink">About</a><a href="projects.html" class="text-muted hover:text-ink">Projects</a><a href="process.html" class="text-muted hover:text-ink">Process</a></nav>
+        <div class="flex flex-col gap-3 text-muted"><span class="font-medium text-ink">Contact</span>
+          <span class="flex items-center gap-2"><i class="ph-light ph-phone" aria-hidden="true"></i>[PHONE]</span>
+          <span class="flex items-center gap-2"><i class="ph-light ph-envelope-simple" aria-hidden="true"></i>[EMAIL]</span>
+          <span class="flex items-center gap-2"><i class="ph-light ph-map-pin" aria-hidden="true"></i>[ADDRESS]</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between gap-4 pt-6 text-[13px] text-muted"><span>© 2026 SkyInterior Design Studio</span><span><a href="privacy.html" class="hover:text-ink">Privacy</a> · <a href="terms.html" class="hover:text-ink">Terms</a></span></div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

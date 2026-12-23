@@ -1,0 +1,29 @@
+# Dependencies (restore with npm install)
+node_modules/
+
+# Logs and caches
+*.log
+.cache/
+.npm/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Deploy tool folders
+.vercel/
+.netlify/
+.wrangler/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# assets/css/styles.css and assets/vendor/ are built files, but stay in git
+# on purpose: the site is served as plain files with no build step.
